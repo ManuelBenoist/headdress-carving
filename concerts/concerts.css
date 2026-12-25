@@ -1,0 +1,15 @@
+.concerts-page { background: linear-gradient(rgba(7, 18, 25, .35), rgba(7, 18, 25, .45)), url('../assets/concerts-background.jpg') center / cover fixed no-repeat; }
+.concerts-page .site-header { border: 0; background: transparent; }
+.concerts-content { max-width: 90rem; padding-top: clamp(2.5rem, 5vw, 5rem); padding-bottom: 8rem; }
+.concerts-content h1 { text-align: center; margin: 1.5rem 0 clamp(3rem, 6vw, 5rem); }
+.concert-list { border-top: 1px solid rgba(228, 224, 216, .65); }
+.concert-row { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(12rem, 1.2fr) minmax(10rem, 1fr) auto; align-items: center; gap: 1.5rem; padding: 2rem 0; border-bottom: 1px solid rgba(228, 224, 216, .5); }
+.concert-date { font-family: ui-monospace, monospace; font-size: clamp(1rem, 1.5vw, 1.25rem); }
+.concert-location, .concert-venue { font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
+.concert-location { font-weight: 700; }
+.concert-example { display: block; margin-top: .5rem; font-size: .85rem; font-family: Arial, sans-serif; color: #e4e0d8; }
+.concert-ticket { display: inline-block; min-width: 8rem; padding: .8rem 1rem; text-align: center; border: 1px solid #e4e0d8; text-decoration: none; }
+a.concert-ticket:hover { background: #e4e0d8; color: #101a25; }
+.concert-ticket.is-unavailable { color: #e4e0d8; }
+@media (max-width: 850px) { .concerts-page { background-attachment: scroll; } .concert-row { grid-template-columns: 1fr 1fr; gap: 1rem; } .concert-ticket { justify-self: start; } }
+@media (max-width: 520px) { .concerts-content { padding-bottom: 5rem; } .concert-row { grid-template-columns: 1fr auto; gap: .75rem 1rem; } .concert-date, .concert-location, .concert-venue { grid-column: 1; } .concert-ticket { grid-column: 2; grid-row: 1 / 4; align-self: center; min-width: 0; } }

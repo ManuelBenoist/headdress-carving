@@ -1,3 +1,29 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Live dates for HEADDRESS CARVING."><title>Concerts — HEADDRESS CARVING</title><link rel="stylesheet" href="../styles.css"><script src="../site.js" defer></script></head>
-<body class="inner-page"><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><a class="site-brand" href="../"><img src="../assets/logo-horizontal-web.png" alt="HEADDRESS CARVING — home" width="1200" height="129"></a><nav class="site-nav" aria-label="Main navigation"><a href="../music/">music</a><a href="../videos/">videos</a><a href="./" aria-current="page">concerts</a><a href="../contact/">contact</a></nav></header><main class="page-content" id="content"><h1>Concerts</h1><p class="empty-state">Live dates will appear here soon.</p></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Live dates for HEADDRESS CARVING.">
+  <meta property="og:title" content="Concerts — HEADDRESS CARVING">
+  <meta property="og:description" content="Live dates for HEADDRESS CARVING.">
+  <meta property="og:image" content="../assets/home-poster.jpg">
+  <title>Concerts — HEADDRESS CARVING</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="concerts.css">
+  <script src="../site.js" defer></script>
+  <script src="../data/concerts.js" defer></script>
+  <script src="concerts.js" defer></script>
+</head>
+<body class="inner-page concerts-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../"><img src="../assets/logo-horizontal-web.png" alt="HEADDRESS CARVING — home" width="1200" height="129"></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="../music/">music</a><a href="../videos/">videos</a><a href="./" aria-current="page">concerts</a><a href="../contact/">contact</a></nav>
+  </header>
+  <main class="page-content concerts-content" id="content">
+    <h1>Concerts</h1>
+    <div class="concert-list" data-concerts></div>
+    <noscript><p>Enable JavaScript to view live dates.</p></noscript>
+  </main>
+</body>
+</html>
