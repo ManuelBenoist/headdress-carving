@@ -1,3 +1,40 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Contact HEADDRESS CARVING."><title>Contact — HEADDRESS CARVING</title><link rel="stylesheet" href="../styles.css"><script src="../site.js" defer></script></head>
-<body class="inner-page"><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><a class="site-brand" href="../"><img src="../assets/logo-horizontal-web.png" alt="HEADDRESS CARVING — home" width="1200" height="129"></a><nav class="site-nav" aria-label="Main navigation"><a href="../music/">music</a><a href="../videos/">videos</a><a href="../concerts/">concerts</a><a href="./" aria-current="page">contact</a></nav></header><main class="page-content" id="content"><h1>Contact</h1><p class="empty-state">Get in touch: <a href="mailto:headdresscarving@gmail.com">headdresscarving@gmail.com</a></p><p class="empty-state">Contact form coming soon.</p></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact HEADDRESS CARVING.">
+  <meta property="og:title" content="Contact — HEADDRESS CARVING">
+  <meta property="og:description" content="Contact HEADDRESS CARVING.">
+  <meta property="og:image" content="../assets/contact-poster.jpg">
+  <title>Contact — HEADDRESS CARVING</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="contact.css">
+  <script src="../site.js" defer></script>
+  <script src="../data/contact.js" defer></script>
+  <script src="contact.js" defer></script>
+</head>
+<body class="inner-page contact-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="contact-media" aria-hidden="true"><video class="contact-video" muted loop playsinline preload="none" poster="../assets/contact-poster.jpg"></video></div>
+  <header class="site-header">
+    <a class="site-brand" href="../"><img src="../assets/logo-horizontal-web.png" alt="HEADDRESS CARVING — home" width="1200" height="129"></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="../music/">music</a><a href="../videos/">videos</a><a href="../concerts/">concerts</a><a href="./" aria-current="page">contact</a></nav>
+  </header>
+  <main class="page-content contact-content" id="content">
+    <h1>Contact</h1>
+    <div class="contact-layout">
+      <div class="contact-intro"><p>Get in touch</p><a href="mailto:headdresscarving@gmail.com">headdresscarving@gmail.com</a></div>
+      <form class="contact-form" method="post" data-contact-form>
+        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="120" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="6" maxlength="5000" required></textarea></div>
+        <div class="contact-trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <details class="contact-privacy"><summary>Privacy information</summary><p>Your personal data is used only to respond to your message and is processed by Formspree. Under the GDPR, you have the right to access, correct or delete your data. Contact us at the email address above to exercise these rights.</p></details>
+        <button class="contact-submit" type="submit" disabled>Send message</button>
+        <p class="contact-status" role="status" aria-live="polite">The form is not available yet. Please email us directly.</p>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
