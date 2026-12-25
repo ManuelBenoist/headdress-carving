@@ -40,6 +40,19 @@ a { color: inherit; }
 .site-nav a { font-style: italic; text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
 .menu-toggle { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arrive { from { opacity: .45; } to { opacity: 1; } }
+  @keyframes menu-appear { from { opacity: 0; } to { opacity: 1; } }
+  .page-content { animation: arrive 950ms cubic-bezier(.25, .1, .25, 1); }
+  .mobile-menu[open] { animation: menu-appear 220ms ease-out; }
+  .release-artwork img { transition: transform 650ms cubic-bezier(.2, .65, .35, 1); }
+  a.release-card:focus-visible .release-artwork img { transform: scale(1.055); }
+  .video-play { transition: background-color 250ms ease-out, transform 250ms ease-out; }
+  @media (hover: hover) {
+    .release-artwork:hover img { transform: scale(1.055); }
+    .video-poster:hover .video-play { transform: scale(1.05); }
+  }
+}
 .site-footer { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding: 1.5rem clamp(1.25rem, 5vw, 5rem); background: transparent; color: #dedbd4; font-size: .875rem; }
 .home .site-footer { position: absolute; z-index: 2; bottom: 0; left: 0; width: 100%; color: rgba(255, 255, 255, .76); font-size: .8125rem; }
 .home .site-footer a:hover, .home .site-footer a:focus-visible { color: #fff; }
@@ -51,10 +64,11 @@ a { color: inherit; }
 .page-content h1 { font-size: clamp(3.5rem, 9vw, 9rem); line-height: .9; margin: 0 0 3rem; letter-spacing: -.05em; }
 .release-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 3rem 2rem; }
 .release-card { display: block; text-decoration: none; }
+.release-artwork { aspect-ratio: 1; overflow: hidden; }
 .release-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
 .release-card h2 { font-size: 1.2rem; margin: 1rem 0 .4rem; }
 .release-card p { margin: 0; color: #c4c6c4; }
-.release-card:hover h2 { text-decoration: underline; }
+a.release-card:hover h2 { text-decoration: underline; }
 .empty-state { color: #d3d4d1; font-size: 1.1rem; }
 @media (max-width: 700px) { .site-header { align-items: flex-start; flex-direction: column; gap: 1rem; } .site-nav { gap: .8rem 1.2rem; } }
 @media (max-width: 700px) {

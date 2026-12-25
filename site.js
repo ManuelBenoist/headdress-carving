@@ -92,10 +92,13 @@
       card.rel = 'noopener noreferrer';
       card.setAttribute('aria-label', `${release.title} — listen (opens in a new tab)`);
     }
+    const artwork = document.createElement('div');
+    artwork.className = 'release-artwork';
     const cover = document.createElement('img');
     cover.src = release.cover;
     cover.alt = release.coverAlt;
     cover.loading = 'lazy';
+    artwork.append(cover);
     const title = document.createElement('h2');
     title.textContent = release.title;
     const date = document.createElement('p');
@@ -107,7 +110,7 @@
     const action = document.createElement('span');
     action.className = 'release-action';
     action.textContent = hasLink ? 'Listen' : 'Coming soon';
-    card.append(cover, title, date, action);
+    card.append(artwork, title, date, action);
     grid.append(card);
   }
 })();
