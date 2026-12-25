@@ -1,0 +1,14 @@
+.music-page { background: url('../assets/music/forest-background.jpg') center top / cover fixed no-repeat; }
+.music-page .site-header { background: transparent; border-bottom: 0; }
+.music-content { max-width: 100rem; padding-top: clamp(2.5rem, 5vw, 5rem); padding-bottom: 8rem; }
+.music-heading { text-align: center; margin-bottom: clamp(3rem, 6vw, 6rem); }
+.music-heading h1 { font-size: clamp(4rem, 8vw, 8rem); margin: 1.5rem 0; }
+.music-page .release-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4.5rem); }
+.music-page .release-card { text-align: center; min-width: 0; }
+.music-page .release-card img { object-fit: cover; background: #263b3c; }
+.music-page .release-card h2 { font-size: clamp(1.15rem, 1.8vw, 1.5rem); margin: 1.5rem 0 .55rem; }
+.music-page .release-card p { color: #e4e0d8; font-size: 1rem; }
+.release-action { display: inline-block; border: 1px solid #e4e0d8; padding: .8rem 1.5rem; margin-top: 1.5rem; font-size: .9rem; }
+a.release-card:hover .release-action { background: #e4e0d8; color: #101a25; }
+@media (max-width: 850px) { .music-page .release-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1.5rem; } .music-page { background-attachment: scroll; } }
+@media (max-width: 520px) { .music-page .release-grid { grid-template-columns: 1fr; gap: 3.5rem; } .music-content { padding-bottom: 5rem; } .music-heading { margin-bottom: 3rem; } }

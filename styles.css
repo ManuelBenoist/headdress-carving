@@ -33,9 +33,11 @@ a { color: inherit; }
 .inner-page { background: #101a25; color: #e4e0d8; min-height: 100vh; }
 .site-header { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 2rem clamp(1.25rem, 5vw, 5rem); border-bottom: 1px solid #53606a; }
 .site-brand { font-weight: bold; letter-spacing: .04em; text-decoration: none; }
+.site-brand img { display: block; width: clamp(14rem, 27vw, 25rem); max-width: 100%; height: auto; filter: brightness(1.7); transform: translateY(4px); }
 .site-nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 .site-nav a { font-style: italic; text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+.menu-toggle { display: none; }
 .page-content { padding: clamp(3rem, 8vw, 7rem) clamp(1.25rem, 5vw, 5rem); max-width: 100rem; margin: auto; }
 .page-content h1 { font-size: clamp(3.5rem, 9vw, 9rem); line-height: .9; margin: 0 0 3rem; letter-spacing: -.05em; }
 .release-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 3rem 2rem; }
@@ -46,3 +48,12 @@ a { color: inherit; }
 .release-card:hover h2 { text-decoration: underline; }
 .empty-state { color: #d3d4d1; font-size: 1.1rem; }
 @media (max-width: 700px) { .site-header { align-items: flex-start; flex-direction: column; gap: 1rem; } .site-nav { gap: .8rem 1.2rem; } }
+@media (max-width: 700px) {
+  .site-header.has-menu-toggle { position: relative; flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .has-menu-toggle .menu-toggle { display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; margin-left: auto; padding: 8px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+  .menu-toggle span { display: block; width: 25px; height: 2px; background: currentColor; }
+  .has-menu-toggle .site-nav { display: none; flex-basis: 100%; flex-direction: column; align-items: flex-start; padding: .5rem 0 1rem; }
+  .has-menu-toggle .menu-toggle[aria-expanded='true'] + .site-nav { display: flex; }
+  .has-menu-toggle .site-nav a { padding: .35rem 0; }
+  .has-menu-toggle .site-brand { max-width: calc(100% - 60px); }
+}
