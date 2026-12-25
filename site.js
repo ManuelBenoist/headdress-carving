@@ -29,28 +29,45 @@
   const header = document.querySelector('.site-header');
   const nav = header?.querySelector('.site-nav');
   if (!nav) return;
-  nav.id = 'site-navigation';
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'menu-toggle';
-  button.setAttribute('aria-controls', nav.id);
+  button.setAttribute('aria-controls', 'mobile-menu');
   button.setAttribute('aria-expanded', 'false');
   button.setAttribute('aria-label', 'Open menu');
   button.innerHTML = '<span></span><span></span><span></span>';
   header.insertBefore(button, nav);
+  const dialog = document.createElement('dialog');
+  dialog.id = 'mobile-menu';
+  dialog.className = 'mobile-menu';
+  dialog.setAttribute('aria-label', 'Main navigation');
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'menu-close';
+  close.setAttribute('aria-label', 'Close menu');
+  close.textContent = '×';
+  const logo = header.querySelector('.site-brand').cloneNode(true);
+  logo.classList.add('mobile-menu-logo');
+  const mobileNav = nav.cloneNode(true);
+  dialog.append(logo, close, mobileNav);
+  document.body.append(dialog);
   header.classList.add('has-menu-toggle');
-  function setOpen(open) {
-    button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
-  header.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      button.focus();
-    }
+  button.addEventListener('click', () => {
+    dialog.showModal();
+    button.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('menu-open');
+    close.focus();
   });
-  nav.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    button.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('menu-open');
+    if (window.matchMedia('(max-width: 700px)').matches) button.focus();
+  });
+  mobileNav.addEventListener('click', event => { if (event.target.closest('a')) dialog.close(); });
+  window.matchMedia('(max-width: 700px)').addEventListener('change', event => {
+    if (!event.matches && dialog.open) dialog.close();
+  });
 })();
 
 (() => {

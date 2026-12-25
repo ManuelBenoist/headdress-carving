@@ -38,6 +38,8 @@ a { color: inherit; }
 .site-nav a { font-style: italic; text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
 .menu-toggle { display: none; }
+.mobile-menu:not([open]) { display: none; }
+.menu-open { overflow: hidden; }
 .page-content { padding: clamp(3rem, 8vw, 7rem) clamp(1.25rem, 5vw, 5rem); max-width: 100rem; margin: auto; }
 .page-content h1 { font-size: clamp(3.5rem, 9vw, 9rem); line-height: .9; margin: 0 0 3rem; letter-spacing: -.05em; }
 .release-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 3rem 2rem; }
@@ -52,8 +54,12 @@ a { color: inherit; }
   .site-header.has-menu-toggle { position: relative; flex-direction: row; align-items: center; flex-wrap: wrap; }
   .has-menu-toggle .menu-toggle { display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; margin-left: auto; padding: 8px; border: 0; background: transparent; color: inherit; cursor: pointer; }
   .menu-toggle span { display: block; width: 25px; height: 2px; background: currentColor; }
-  .has-menu-toggle .site-nav { display: none; flex-basis: 100%; flex-direction: column; align-items: flex-start; padding: .5rem 0 1rem; }
-  .has-menu-toggle .menu-toggle[aria-expanded='true'] + .site-nav { display: flex; }
-  .has-menu-toggle .site-nav a { padding: .35rem 0; }
+  .has-menu-toggle > .site-nav { display: none; }
   .has-menu-toggle .site-brand { max-width: calc(100% - 60px); }
+  .mobile-menu[open] { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 5rem 2rem 2rem; border: 0; background: rgba(16, 26, 37, .82); color: #e4e0d8; overflow-y: auto; }
+  .mobile-menu::backdrop { background: rgba(10, 17, 24, .12); }
+  .mobile-menu .site-nav { min-height: calc(100% - 3rem); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; }
+  .mobile-menu .site-nav a { font-size: clamp(1.75rem, 8vw, 2.5rem); padding: .35rem; }
+  .mobile-menu-logo { position: absolute; top: 2rem; left: 1.25rem; max-width: calc(100% - 6rem); }
+  .menu-close { position: absolute; top: 1.5rem; right: 1.25rem; width: 48px; height: 48px; border: 0; background: transparent; color: inherit; font: 2.75rem/1 Arial, sans-serif; cursor: pointer; }
 }
