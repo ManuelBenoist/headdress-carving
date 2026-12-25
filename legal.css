@@ -1,0 +1,7 @@
+.legal-page { background: #141414; color: #e4e0d8; }
+.legal-content { max-width: 62rem; padding-top: clamp(2.5rem, 5vw, 5rem); }
+.legal-content h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 1; }
+.legal-content h2 { margin: 2.5rem 0 .75rem; font-size: 1.35rem; }
+.legal-content p, .legal-content li { line-height: 1.65; }
+.legal-content a { text-underline-offset: .2em; overflow-wrap: anywhere; }
+.legal-draft { border-left: 3px solid #e4e0d8; padding-left: 1rem; }

@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="contact.css">
   <script src="../site.js" defer></script>
+  <script src="../data/legal.js" defer></script>
+  <script src="../legal.js" defer></script>
   <script src="../data/contact.js" defer></script>
   <script src="contact.js" defer></script>
 </head>
@@ -26,15 +28,15 @@
     <div class="contact-layout">
       <div class="contact-intro"><p>Get in touch</p><a href="mailto:headdresscarving@gmail.com">headdresscarving@gmail.com</a></div>
       <form class="contact-form" method="post" data-contact-form>
-        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="120" required></div>
-        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
-        <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="6" maxlength="5000" required></textarea></div>
+        <div class="field"><label for="name">Name (required)</label><input id="name" name="name" autocomplete="name" maxlength="120" required></div>
+        <div class="field"><label for="email">Email (required)</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        <div class="field"><label for="message">Message (required)</label><textarea id="message" name="message" rows="6" maxlength="5000" required></textarea></div>
         <div class="contact-trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-        <details class="contact-privacy"><summary>Privacy information</summary><p>Your personal data is used only to respond to your message and is processed by Formspree. Under the GDPR, you have the right to access, correct or delete your data. Contact us at the email address above to exercise these rights.</p></details>
+        <p class="contact-privacy">The data collected is used by <span data-legal="controller">[Data controller to be confirmed]</span> to respond to your request. Learn more about how your data is handled and your rights in our <a href="../politique-de-confidentialite/">privacy policy</a>.</p>
         <button class="contact-submit" type="submit" disabled>Send message</button>
         <p class="contact-status" role="status" aria-live="polite">The form is not available yet. Please email us directly.</p>
       </form>
     </div>
   </main>
-</body>
+<footer class="site-footer"><span>© 2026 HEADDRESS CARVING</span><nav aria-label="Legal information"><a href="../mentions-legales/">Legal notice</a><a href="../politique-de-confidentialite/">Privacy policy</a></nav></footer></body>
 </html>
