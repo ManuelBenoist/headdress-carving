@@ -3,7 +3,7 @@
   const concerts = Array.isArray(window.CONCERTS) ? [...window.CONCERTS] : [];
   concerts.sort((a, b) => a.date.localeCompare(b.date));
   if (!concerts.length) {
-    list.textContent = 'No upcoming dates at the moment.';
+    list.textContent = 'Coming soon';
     return;
   }
   for (const concert of concerts) {

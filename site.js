@@ -76,7 +76,7 @@
   const releases = Array.isArray(window.RELEASES) ? [...window.RELEASES] : [];
   releases.sort((a, b) => b.date.localeCompare(a.date));
   if (!releases.length) {
-    grid.textContent = 'Music will appear here soon.';
+    grid.textContent = 'To be released';
     grid.classList.add('empty-state');
     return;
   }

@@ -2,7 +2,7 @@
   const list = document.querySelector('[data-videos]');
   const videos = Array.isArray(window.VIDEOS) ? window.VIDEOS : [];
   if (!videos.length) {
-    list.textContent = 'Videos will appear here soon.';
+    list.textContent = 'To be released';
     return;
   }
   videos.forEach(item => {
