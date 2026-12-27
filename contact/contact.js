@@ -1,8 +1,10 @@
 (() => {
   const video = document.querySelector('.contact-video');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  video.addEventListener('playing', () => video.classList.add('is-playing'));
   function updateVideo() {
     if (reducedMotion.matches) {
+      video.classList.remove('is-playing');
       video.pause();
       video.removeAttribute('src');
       video.load();
@@ -12,7 +14,11 @@
     }
   }
   reducedMotion.addEventListener('change', updateVideo);
-  updateVideo();
+  const start = () => 'requestIdleCallback' in window
+    ? requestIdleCallback(updateVideo, { timeout: 2000 })
+    : setTimeout(updateVideo, 200);
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
 
   const form = document.querySelector('[data-contact-form]');
   const button = form.querySelector('button[type="submit"]');

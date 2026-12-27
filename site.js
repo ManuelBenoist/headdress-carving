@@ -4,9 +4,11 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = window.matchMedia('(max-width: 700px)');
   let currentSource = '';
+  video.addEventListener('playing', () => video.classList.add('is-playing'));
 
   function updateVideo() {
     if (reducedMotion.matches) {
+      video.classList.remove('is-playing');
       video.pause();
       video.removeAttribute('src');
       video.load();
@@ -16,13 +18,19 @@
     const source = mobile.matches ? 'assets/home-mobile.mp4' : 'assets/home-desktop.mp4';
     if (source !== currentSource) {
       currentSource = source;
+      video.classList.remove('is-playing');
       video.src = source;
       video.play().catch(() => {});
     }
   }
   reducedMotion.addEventListener('change', updateVideo);
   mobile.addEventListener('change', updateVideo);
-  updateVideo();
+  // Let the first screen render before starting the background download.
+  const start = () => 'requestIdleCallback' in window
+    ? requestIdleCallback(updateVideo, { timeout: 2000 })
+    : setTimeout(updateVideo, 200);
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
 })();
 
 (() => {

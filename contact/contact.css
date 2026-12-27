@@ -2,7 +2,8 @@
 .contact-media, .contact-media::after, .contact-video { position: fixed; inset: 0; width: 100%; height: 100%; }
 .contact-media { z-index: -1; background: #101a25 url('../assets/contact-poster.jpg') center / cover no-repeat; }
 .contact-media::after { content: ''; background: rgba(8, 17, 24, .38); }
-.contact-video { object-fit: cover; }
+.contact-video { object-fit: cover; opacity: 0; transition: opacity 800ms ease; }
+.contact-video.is-playing { opacity: 1; }
 .contact-page .site-header { border: 0; background: transparent; }
 .contact-content { max-width: 90rem; padding-top: clamp(2.5rem, 5vw, 5rem); padding-bottom: 8rem; }
 .contact-content h1 { text-align: center; margin: 1.5rem 0 clamp(3rem, 6vw, 5rem); }
